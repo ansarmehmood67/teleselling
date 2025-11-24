@@ -87,9 +87,6 @@ const BlackFridayBanner = () => {
             
             {/* Line 2: Additional info */}
             <div className="flex items-center justify-center gap-1.5 sm:gap-2">
-              <span className="text-xs sm:text-sm text-gray-300 whitespace-nowrap">
-                {language === "it" ? "su tutti i piani" : "on all plans"}
-              </span>
               <span className="text-xs sm:text-sm text-gray-400 hidden md:inline whitespace-nowrap">
                 {language === "it" ? "• Offerta limitata" : "• Limited time offer"}
               </span>

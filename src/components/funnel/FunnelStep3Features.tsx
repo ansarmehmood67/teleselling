@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Textarea } from "@/components/ui/textarea";
@@ -18,10 +18,24 @@ const FunnelStep3Features = () => {
     t("funnel.step3.features.reporting"),
   ], [t]);
   
-  const [selectedEssentials, setSelectedEssentials] = useState<string[]>(
-    features.essentials.length > 0 ? features.essentials : essentialFeatures
-  );
+  const [selectedEssentials, setSelectedEssentials] = useState<string[]>([]);
   const [otherFeatures, setOtherFeatures] = useState(features.other);
+
+  // Pre-select all essential features when entering this step
+  useEffect(() => {
+    // Check if saved essentials match all current essential features
+    const hasAllFeatures = essentialFeatures.length > 0 && 
+      essentialFeatures.every(f => features.essentials.includes(f));
+    
+    // If no saved essentials or not all features are selected, pre-select all
+    if (features.essentials.length === 0 || !hasAllFeatures) {
+      setSelectedEssentials([...essentialFeatures]);
+    } else {
+      // Use saved selections, filtering to only include current essential features
+      const validSelections = features.essentials.filter(f => essentialFeatures.includes(f));
+      setSelectedEssentials(validSelections.length > 0 ? validSelections : [...essentialFeatures]);
+    }
+  }, [essentialFeatures, features.essentials]); // Run when essentialFeatures or saved essentials change
 
   const toggleEssential = (feature: string) => {
     setSelectedEssentials((prev) =>

@@ -1,14 +1,8 @@
-import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { MessageCircle, Users, Clock, TrendingUp, Calendar, CheckCircle } from "lucide-react";
-import { useTranslation } from "@/hooks/useTranslation";
-import heroImage from "@/assets/hero-person.jpg";
-import FunnelModal from "@/components/funnel/FunnelModal";
+import { Clock, Calendar, FileText, BarChart3 } from "lucide-react";
+import heroImage from "@/assets/hero-person.png";
 
 const Hero = () => {
-  const [funnelOpen, setFunnelOpen] = useState(false);
-  const { t } = useTranslation();
-
   const scrollToVideo = () => {
     document.getElementById('video')?.scrollIntoView({ behavior: 'smooth' });
   };
@@ -25,34 +19,48 @@ const Hero = () => {
             {/* LEFT COLUMN - Content */}
             <div className="text-center md:text-left animate-fade-in">
               {/* Headline */}
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-5 leading-tight text-white">
-                {t("hero.headline")} <span className="relative inline-block">{t("hero.headlineHighlight")}
-                  <span className="absolute bottom-0 left-0 w-full h-3 bg-gradient-to-r from-primary/30 via-primary/50 to-transparent -z-10"></span>
-                </span>
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-3 leading-tight text-white">
+                Teleselling
               </h1>
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-2 leading-tight text-white">
+                Sales On Demand
+              </h2>
+              <h3 className="text-2xl md:text-3xl lg:text-4xl font-bold mb-5 leading-tight text-white">
+                Black Friday Edition
+              </h3>
               
               {/* Subtitle */}
               <p className="text-lg md:text-xl text-white/90 mb-8 max-w-xl mx-auto md:mx-0">
-                {t("hero.subtitle")}
+                Genera più appuntamenti, più clienti e più vendite. In modo scientifico.
               </p>
 
               {/* Two CTA buttons */}
               <div className="flex flex-wrap gap-4 mb-8 justify-center md:justify-start">
                 <Button 
                   size="lg" 
-                  className="!bg-white !text-foreground shadow-warm hover:scale-105 transition-transform hover:!bg-white/90 border-2 border-white hover:!text-foreground"
-                  style={{ background: 'white', backgroundColor: 'white' }}
-                  onClick={() => setFunnelOpen(true)}
+                  className="!bg-white !text-foreground shadow-warm hover:scale-105 transition-transform hover:!bg-white/90 rounded-lg"
+                  style={{ 
+                    background: 'white', 
+                    backgroundColor: 'white', 
+                    color: 'hsl(210 71% 18%)' // Dark blue/black text
+                  }}
+                  onClick={() => {
+                    document.getElementById('cta')?.scrollIntoView({ behavior: 'smooth' });
+                  }}
                 >
-                  {t("hero.startNow")}
+                  inizia ora
                 </Button>
                 <Button 
                   size="lg" 
-                  variant="outline"
-                  className="bg-transparent text-white border-2 border-white hover:bg-white/10 shadow-warm hover:text-white"
+                  className="text-white border border-white hover:bg-white/10 shadow-warm hover:text-white rounded-lg"
+                  style={{ 
+                    background: 'hsl(194 65% 60%)', // Light blue, slightly darker than gradient
+                    backgroundColor: 'hsl(194 65% 60%)',
+                    borderColor: 'white'
+                  }}
                   onClick={scrollToVideo}
                 >
-                  {t("hero.watchHowItWorks")}
+                  Guarda come funziona
                 </Button>
               </div>
 
@@ -64,7 +72,7 @@ const Hero = () => {
                   <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                 </svg>
               </div>
-              <span className="text-xs font-medium text-foreground">{t("hero.readyIn7Days")}</span>
+              <span className="text-xs font-medium text-foreground">pronto in 7 giorni</span>
             </div>
 
             <div className="inline-flex items-center gap-2 px-3 py-2 rounded-full bg-white border border-white/20 shadow-sm">
@@ -73,7 +81,7 @@ const Hero = () => {
                   <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                 </svg>
               </div>
-              <span className="text-xs font-medium text-foreground">{t("hero.answers24_7")}</span>
+              <span className="text-xs font-medium text-foreground">risposte 24/7 + passaggio</span>
             </div>
 
             <div className="inline-flex items-center gap-2 px-3 py-2 rounded-full bg-white border border-white/20 shadow-sm">
@@ -82,7 +90,7 @@ const Hero = () => {
                   <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                 </svg>
               </div>
-              <span className="text-xs font-medium text-foreground">{t("hero.startNowChip")}</span>
+              <span className="text-xs font-medium text-foreground">inizia ora</span>
             </div>
           </div>
             </div>
@@ -92,44 +100,48 @@ const Hero = () => {
               <div className="relative rounded-3xl overflow-hidden shadow-soft">
                 <img
                   src={heroImage}
-                  alt="WhatsApp chatbot in action"
+                  alt="Teleselling professional"
                   className="w-full h-auto"
                 />
               </div>
 
-              {/* Floating Chat Bubbles - responsive sizing */}
-              <div className="absolute -top-2 -left-2 lg:-top-4 lg:-left-4 chat-bubble bg-white backdrop-blur-sm floating max-w-[140px] lg:max-w-[200px] text-xs lg:text-sm">
+              {/* Floating Feature Cards - positioned at 4 corners */}
+              {/* Top Left Corner */}
+              <div className="absolute -top-2 -left-2 lg:-top-4 lg:-left-4 chat-bubble bg-white backdrop-blur-sm floating shadow-lg p-3 lg:p-4 rounded-xl max-w-[140px] lg:max-w-[180px]">
                 <div className="flex items-start gap-2 lg:gap-3">
-                  <MessageCircle className="w-4 h-4 lg:w-5 lg:h-5 text-primary flex-shrink-0" />
+                  <Clock className="w-5 h-5 lg:w-6 lg:h-6 text-primary flex-shrink-0" />
                   <div>
-                    <p className="font-medium text-foreground">{t("hero.chatBubble1")}</p>
+                    <p className="font-bold text-sm lg:text-base text-foreground leading-tight">Pronto in 7 giorni</p>
                   </div>
                 </div>
               </div>
 
-              <div className="absolute -top-4 -right-2 lg:-top-8 lg:-right-4 chat-bubble bg-white backdrop-blur-sm floating-delayed max-w-[130px] lg:max-w-[180px] text-xs lg:text-sm">
+              {/* Top Right Corner */}
+              <div className="absolute -top-2 -right-2 lg:-top-4 lg:-right-4 chat-bubble bg-white backdrop-blur-sm floating-delayed shadow-lg p-3 lg:p-4 rounded-xl max-w-[140px] lg:max-w-[180px]">
                 <div className="flex items-start gap-2 lg:gap-3">
-                  <Calendar className="w-4 h-4 lg:w-5 lg:h-5 text-primary flex-shrink-0" />
+                  <Calendar className="w-5 h-5 lg:w-6 lg:h-6 text-primary flex-shrink-0" />
                   <div>
-                    <p className="font-medium text-foreground">{t("hero.chatBubble2")}</p>
+                    <p className="font-bold text-sm lg:text-base text-foreground leading-tight">Appuntamenti qualificati</p>
                   </div>
                 </div>
               </div>
 
-              <div className="hidden lg:block absolute -bottom-4 -left-4 chat-bubble bg-white backdrop-blur-sm floating max-w-[190px]">
-                <div className="flex items-start gap-3">
-                  <Clock className="w-5 h-5 text-success flex-shrink-0" />
+              {/* Bottom Left Corner */}
+              <div className="absolute -bottom-2 -left-2 lg:-bottom-4 lg:-left-4 chat-bubble bg-white backdrop-blur-sm floating shadow-lg p-3 lg:p-4 rounded-xl max-w-[140px] lg:max-w-[180px]">
+                <div className="flex items-start gap-2 lg:gap-3">
+                  <FileText className="w-5 h-5 lg:w-6 lg:h-6 text-primary flex-shrink-0" />
                   <div>
-                    <p className="font-medium text-sm text-foreground">{t("hero.chatBubble3")}</p>
+                    <p className="font-bold text-sm lg:text-base text-foreground leading-tight">Script ottimizzati</p>
                   </div>
                 </div>
               </div>
 
-              <div className="hidden lg:block absolute -bottom-8 -right-4 chat-bubble bg-white backdrop-blur-sm floating-delayed max-w-[200px]">
-                <div className="flex items-start gap-3">
-                  <CheckCircle className="w-5 h-5 text-success flex-shrink-0" />
+              {/* Bottom Right Corner */}
+              <div className="absolute -bottom-2 -right-2 lg:-bottom-4 lg:-right-4 chat-bubble bg-white backdrop-blur-sm floating-delayed shadow-lg p-3 lg:p-4 rounded-xl max-w-[140px] lg:max-w-[200px]">
+                <div className="flex items-start gap-2 lg:gap-3">
+                  <BarChart3 className="w-5 h-5 lg:w-6 lg:h-6 text-primary flex-shrink-0" />
                   <div>
-                    <p className="font-medium text-sm text-foreground">{t("hero.chatBubble4")}</p>
+                    <p className="font-bold text-sm lg:text-base text-foreground leading-tight">Monitoraggio in tempo reale</p>
                   </div>
                 </div>
               </div>
@@ -137,8 +149,6 @@ const Hero = () => {
           </div>
         </div>
       </section>
-
-      <FunnelModal open={funnelOpen} onOpenChange={setFunnelOpen} />
     </>
   );
 };

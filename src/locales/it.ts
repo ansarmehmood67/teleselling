@@ -32,7 +32,7 @@ export const it = {
     bookACall: "prenota una chiamata",
   },
   outcomes: {
-    title: "risultati concreti che puoi ottenere",
+    title: "Risultati concreti che puoi ottenere",
     in30Days: "in 30 giorni",
     moreBookings: {
       title: "Più prenotazioni",

@@ -47,11 +47,15 @@ const FunnelStep4Integrations = () => {
     support: ["Zendesk", "Freshdesk", "Intercom"],
     others: ["Google Drive", "Mailchimp", "Klaviyo"],
   };
-  const [selectedPreset, setSelectedPreset] = useState(integrations.preset || "");
+  const [selectedPreset, setSelectedPreset] = useState(
+    integrations.preset && integrations.preset !== "decide-later" ? integrations.preset : ""
+  );
   const [selectedIntegrations, setSelectedIntegrations] = useState<string[]>(
     integrations.selected || []
   );
-  const [decideLater, setDecideLater] = useState(false);
+  const [decideLater, setDecideLater] = useState(
+    integrations.preset === "decide-later"
+  );
 
   const handlePresetChange = (presetId: string) => {
     setSelectedPreset(presetId);
@@ -74,6 +78,9 @@ const FunnelStep4Integrations = () => {
     setDecideLater(true);
     setSelectedPreset("");
     setSelectedIntegrations([]);
+    // Save the "decide later" state and advance to next step
+    updateIntegrations("decide-later", []);
+    setCurrentStep(5);
   };
 
   const handleNext = () => {

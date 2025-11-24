@@ -1,0 +1,40 @@
+# Security configuration for API directory
+# Prevent direct access to sensitive files
+
+# Deny access to config file
+<Files "config.php">
+    Order allow,deny
+    Deny from all
+</Files>
+
+# Deny access to log files
+<FilesMatch "\.(log|sql)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Allow access to main API endpoint
+<Files "submit-funnel.php">
+    Order allow,deny
+    Allow from all
+</Files>
+
+# Prevent directory listing
+Options -Indexes
+
+# Set default charset
+AddDefaultCharset UTF-8
+
+# Security headers
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "DENY"
+    Header set X-XSS-Protection "1; mode=block"
+</IfModule>
+
+# PHP settings
+<IfModule mod_php7.c>
+    php_flag display_errors Off
+    php_flag log_errors On
+</IfModule>
+

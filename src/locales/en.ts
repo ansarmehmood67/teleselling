@@ -32,7 +32,7 @@ export const en = {
     bookACall: "book a call",
   },
   outcomes: {
-    title: "concrete results you can get",
+    title: "Concrete results you can get",
     in30Days: "in 30 days",
     moreBookings: {
       title: "More bookings",

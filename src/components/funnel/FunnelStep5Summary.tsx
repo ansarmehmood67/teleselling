@@ -14,6 +14,11 @@ const FunnelStep5Summary = () => {
   const { t } = useTranslation();
   const [formData, setFormData] = useState(store.contact);
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
+  
+  // API endpoint URL - simplified version (email only, no database)
+  const API_ENDPOINT = import.meta.env.VITE_API_ENDPOINT || 'https://spuntabot.salesondemand.it/api/submit-funnel-simple.php';
   
   const timeSlots = useMemo(() => [
     t("funnel.step5.timeSlots.today9_10"),
@@ -75,22 +80,70 @@ const FunnelStep5Summary = () => {
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     if (!validateForm()) return;
-
+    
+    setIsSubmitting(true);
+    setSubmitError("");
+    
+    // Update store with current form data
     store.updateContact(formData);
-    // Here you would typically send the data to your backend
-    console.log("Funnel data:", {
+    
+    // Prepare submission data
+    const submissionData = {
       industry: store.industry,
-      industryNote: store.industryNote,
+      industry_note: store.industryNote || null,
       goals: store.goals,
       features: store.features,
       integrations: store.integrations,
-      contact: formData,
+      full_name: formData.fullName,
+      email: formData.email,
+      company: formData.company || null,
+      website: formData.website || null,
+      whatsapp: formData.whatsapp || null,
+      preferred_time: formData.preferredTime || null,
+      notes: formData.notes || null,
+      consents: formData.consents,
+      website_url: "", // Honeypot field - should always be empty
       timestamp: new Date().toISOString(),
-    });
+    };
     
-    store.setCurrentStep(6);
+    try {
+      const response = await fetch(API_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(submissionData),
+      });
+      
+      const result = await response.json();
+      
+      if (!response.ok) {
+        // Handle different error status codes
+        if (response.status === 429) {
+          setSubmitError("Too many submissions. Please try again later.");
+        } else if (response.status === 400) {
+          setSubmitError(result.error || "Invalid submission. Please check your information.");
+        } else {
+          setSubmitError(result.error || "Failed to submit. Please try again.");
+        }
+        setIsSubmitting(false);
+        return;
+      }
+      
+      if (result.success) {
+        // Success - proceed to thank you page
+        store.setCurrentStep(6);
+      } else {
+        setSubmitError(result.error || "Submission failed. Please try again.");
+        setIsSubmitting(false);
+      }
+    } catch (error) {
+      console.error("Submission error:", error);
+      setSubmitError("Network error. Please check your connection and try again.");
+      setIsSubmitting(false);
+    }
   };
 
   const handleBack = () => {
@@ -296,6 +349,18 @@ const FunnelStep5Summary = () => {
             />
           </div>
 
+          {/* Honeypot field - hidden from users, bots will fill it */}
+          <input
+            type="text"
+            name="website_url"
+            value=""
+            onChange={() => {}}
+            style={{ display: 'none' }}
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+          />
+
           <div className="space-y-3 pt-4 border-t border-border">
             <div className="flex items-start gap-3">
               <Checkbox
@@ -336,12 +401,19 @@ const FunnelStep5Summary = () => {
             )}
           </div>
 
+          {submitError && (
+            <div className="bg-destructive/10 border border-destructive/20 rounded-lg p-3 mb-4">
+              <p className="text-destructive text-sm">{submitError}</p>
+            </div>
+          )}
+
           <Button
             onClick={handleSubmit}
             size="lg"
             className="w-full h-14 text-base"
+            disabled={isSubmitting}
           >
-            {t("funnel.step5.getTailoredPlan")}
+            {isSubmitting ? "Submitting..." : t("funnel.step5.getTailoredPlan")}
           </Button>
 
           <div className="text-center">
@@ -372,8 +444,9 @@ const FunnelStep5Summary = () => {
           onClick={handleSubmit}
           size="default"
           className="min-w-[140px]"
+          disabled={isSubmitting}
         >
-          {t("funnel.step5.getTailoredPlan")}
+          {isSubmitting ? "Submitting..." : t("funnel.step5.getTailoredPlan")}
         </Button>
       </div>
     </div>

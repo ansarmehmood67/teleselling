@@ -1,11 +1,8 @@
 import Navigation from "@/components/Navigation";
 import Hero from "@/components/Hero";
-import SocialProof from "@/components/SocialProof";
 import VideoSection from "@/components/VideoSection";
-import Outcomes from "@/components/Outcomes";
-import IndustriesSection from "@/components/IndustriesSection";
-import Pricing from "@/components/Pricing";
-import FAQ from "@/components/FAQ";
+import CosaOttieni from "@/components/CosaOttieni";
+import PercheFunziona from "@/components/PercheFunziona";
 import CTA from "@/components/CTA";
 import Footer from "@/components/Footer";
 import BlackFridayBanner from "@/components/BlackFridayBanner";
@@ -16,12 +13,9 @@ const Index = () => {
       <BlackFridayBanner />
       <Navigation />
       <Hero />
-      
       <VideoSection />
-      <Outcomes />
-      <IndustriesSection />
-      <Pricing />
-      <FAQ />
+      <CosaOttieni />
+      <PercheFunziona />
       <CTA />
       <Footer />
     </div>

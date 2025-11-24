@@ -33,7 +33,7 @@ const Outcomes = () => {
   ];
 
   return (
-    <section className="py-24 gradient-primary relative overflow-hidden">
+    <section id="outcomes" className="py-24 gradient-primary relative overflow-hidden">
       <div className="container mx-auto px-4">
         <div className="text-center mb-16 animate-fade-in">
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 text-white">
@@ -53,7 +53,7 @@ const Outcomes = () => {
               style={{ animationDelay: outcome.delay }}
             >
               {/* Large stat number at top right */}
-              <div className="absolute top-6 right-6 text-6xl font-bold text-primary/10">
+              <div className="absolute top-6 right-6 text-6xl font-bold text-primary/50">
                 {outcome.stat}
               </div>
 

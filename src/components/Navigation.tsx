@@ -1,57 +1,53 @@
 import { useState } from "react";
-import { Menu, X, ChevronDown } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { useLanguage } from "@/contexts/LanguageContext";
 import { useTranslation } from "@/hooks/useTranslation";
-import FunnelModal from "@/components/funnel/FunnelModal";
+import { useNavigate, useLocation } from "react-router-dom";
 import logo from "@/assets/sodlogo.png";
 
 const Navigation = () => {
-  const [funnelOpen, setFunnelOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const { language, setLanguage } = useLanguage();
   const { t } = useTranslation();
+  const navigate = useNavigate();
+  const location = useLocation();
 
   const menuItems = [
-    { label: t("navigation.solutions"), href: "#outcomes" },
-    { label: t("navigation.howItWorks"), href: "#video" },
-    { label: t("navigation.industries"), href: "#industries" },
-    { label: t("navigation.pricing"), href: "#pricing" },
-    { label: t("navigation.faq"), href: "#faq" },
+    { label: "Come funziona", href: "#video" },
+    { label: "Cosa ottieni", href: "#cosa-ottieni" },
+    { label: "Perché funziona", href: "#perche-funziona" },
+    { label: "Contatti", href: "#cta" },
   ];
 
-  const handleLanguageSwitch = (lang: "it" | "en") => {
-    setLanguage(lang);
+  // Check if we're on the homepage
+  const isHomePage = location.pathname === "/";
+
+  // Handle navigation to sections - if not on homepage, navigate first then scroll
+  const handleSectionClick = (href: string, e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (!isHomePage) {
+      e.preventDefault();
+      navigate("/");
+      // Wait for navigation to complete, then scroll to section
+      setTimeout(() => {
+        const element = document.querySelector(href);
+        if (element) {
+          element.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }, 100);
+    }
+    // If on homepage, let default anchor behavior handle it
   };
 
-  const LanguageSwitcher = () => (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button
-          variant="ghost"
-          size="sm"
-          className="font-medium hover:text-primary transition-colors gap-1 h-8 px-2"
-        >
-          {language.toUpperCase()}
-          <ChevronDown className="h-3 w-3" />
-        </Button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="min-w-[60px]">
-        <DropdownMenuItem
-          onClick={() => handleLanguageSwitch(language === "it" ? "en" : "it")}
-          className="cursor-pointer"
-        >
-          {language === "it" ? "EN" : "IT"}
-        </DropdownMenuItem>
-      </DropdownMenuContent>
-    </DropdownMenu>
-  );
+  // Handle logo click - navigate to homepage
+  const handleLogoClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    if (!isHomePage) {
+      navigate("/");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
 
   return (
     <>
@@ -59,13 +55,16 @@ const Navigation = () => {
         <div className="container mx-auto px-4">
           <div className="flex items-center justify-between h-16">
             {/* Logo */}
-            <div className="flex items-center gap-2">
+            <div 
+              className="flex items-center gap-2 cursor-pointer"
+              onClick={handleLogoClick}
+            >
               <img 
                 src={logo} 
-                alt="SpuntaBot Logo" 
+                alt="Sales On Demand Logo" 
                 className="w-10 h-10 rounded-xl object-contain"
               />
-              <span className="text-xl font-bold text-foreground">SpuntaBot</span>
+              <span className="text-xl font-bold text-foreground">Sales On Demand</span>
             </div>
 
             {/* Desktop Navigation */}
@@ -74,6 +73,7 @@ const Navigation = () => {
                 <a
                   key={item.label}
                   href={item.href}
+                  onClick={(e) => handleSectionClick(item.href, e)}
                   className="font-medium hover:text-primary transition-colors"
                 >
                   {item.label}
@@ -81,21 +81,21 @@ const Navigation = () => {
               ))}
             </div>
 
-            {/* Language Switcher & CTA */}
+            {/* CTA */}
             <div className="hidden md:flex items-center gap-4">
-              <LanguageSwitcher />
               <Button 
                 size="default"
                 className="shadow-warm hover:scale-105 transition-transform"
-                onClick={() => setFunnelOpen(true)}
+                onClick={() => {
+                  document.getElementById('cta')?.scrollIntoView({ behavior: 'smooth' });
+                }}
               >
                 {t("navigation.startNow")}
               </Button>
             </div>
 
-            {/* Mobile: Language Switcher & Menu Button */}
+            {/* Mobile: Menu Button */}
             <div className="md:hidden flex items-center gap-2">
-              <LanguageSwitcher />
               <Button 
                 variant="outline" 
                 size="icon" 
@@ -117,8 +117,11 @@ const Navigation = () => {
                 <a
                   key={item.label}
                   href={item.href}
+                  onClick={(e) => {
+                    handleSectionClick(item.href, e);
+                    setMobileMenuOpen(false);
+                  }}
                   className="block py-2 font-medium hover:text-primary transition-colors"
-                  onClick={() => setMobileMenuOpen(false)}
                 >
                   {item.label}
                 </a>
@@ -128,7 +131,7 @@ const Navigation = () => {
                   size="default"
                   className="w-full shadow-warm"
                   onClick={() => {
-                    setFunnelOpen(true);
+                    document.getElementById('cta')?.scrollIntoView({ behavior: 'smooth' });
                     setMobileMenuOpen(false);
                   }}
                 >
@@ -139,8 +142,6 @@ const Navigation = () => {
           )}
         </div>
       </nav>
-
-      <FunnelModal open={funnelOpen} onOpenChange={setFunnelOpen} />
     </>
   );
 };
