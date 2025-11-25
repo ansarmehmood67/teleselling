@@ -3,7 +3,7 @@ import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useTranslation } from "@/hooks/useTranslation";
 import { useNavigate, useLocation } from "react-router-dom";
-import logo from "@/assets/sodlogo.png";
+import logo from "@/assets/sales.png";
 
 const Navigation = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -56,15 +56,14 @@ const Navigation = () => {
           <div className="flex items-center justify-between h-16">
             {/* Logo */}
             <div 
-              className="flex items-center gap-2 cursor-pointer"
+              className="flex items-center cursor-pointer"
               onClick={handleLogoClick}
             >
               <img 
                 src={logo} 
                 alt="Sales On Demand Logo" 
-                className="w-10 h-10 rounded-xl object-contain"
+                className="h-12 object-contain"
               />
-              <span className="text-xl font-bold text-foreground">Sales On Demand</span>
             </div>
 
             {/* Desktop Navigation */}

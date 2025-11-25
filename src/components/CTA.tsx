@@ -1434,22 +1434,22 @@ const CTA = () => {
 
   return (
     <>
-      <section id="cta" className="py-24 gradient-primary relative overflow-hidden">
+      <section id="cta" className="py-24 bg-black relative overflow-hidden">
         {/* Decorative Elements */}
-        <div className="absolute top-10 right-20 w-64 h-64 bg-white/10 rounded-full blur-3xl" />
-        <div className="absolute bottom-10 left-20 w-96 h-96 bg-white/10 rounded-full blur-3xl" />
+        <div className="absolute top-10 right-20 w-64 h-64 bg-primary/20 rounded-full blur-3xl" />
+        <div className="absolute bottom-10 left-20 w-96 h-96 bg-accent/20 rounded-full blur-3xl" />
         
         <div className="container mx-auto px-4 relative z-10">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             {/* LEFT COLUMN - Existing Content */}
-            <div className="text-primary-foreground lg:text-left text-center">
-              <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
+            <div className="text-white lg:text-left text-center">
+              <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-white">
                 Prenota ora il tuo pacchetto<br />
                 <span className="relative inline-block">Telemarketing On Demand
-                  <span className="absolute bottom-0 left-0 w-full h-3 bg-gradient-to-r from-white/30 via-white/50 to-transparent -z-10"></span>
+                  <span className="absolute bottom-0 left-0 w-full h-3 bg-gradient-to-r from-primary/50 via-accent/50 to-transparent -z-10"></span>
                 </span>
               </h2>
-              <p className="text-xl mb-4 opacity-90">
+              <p className="text-xl mb-4 text-white/90">
                 🟡 Posti limitati. Offerta attiva solo per il Black Friday.
               </p>
             </div>

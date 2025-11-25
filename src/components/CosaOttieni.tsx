@@ -1,6 +1,39 @@
 import { FileText, Users, Calendar, BarChart3, Zap } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 
 const CosaOttieni = () => {
+  const [visibleCards, setVisibleCards] = useState<Set<number>>(new Set());
+  const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
+
+  useEffect(() => {
+    const observers: IntersectionObserver[] = [];
+
+    // Small delay to ensure refs are set
+    const timeoutId = setTimeout(() => {
+      cardRefs.current.forEach((cardRef, index) => {
+        if (cardRef) {
+          const observer = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  setVisibleCards((prev) => new Set(prev).add(index));
+                  observer.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.2, rootMargin: '0px 0px -50px 0px' }
+          );
+          observer.observe(cardRef);
+          observers.push(observer);
+        }
+      });
+    }, 100);
+
+    return () => {
+      clearTimeout(timeoutId);
+      observers.forEach((observer) => observer.disconnect());
+    };
+  }, []);
   const features = [
     {
       icon: FileText,
@@ -49,7 +82,10 @@ const CosaOttieni = () => {
               return (
                 <div
                   key={feature.title}
-                  className="group relative p-8 rounded-2xl bg-gradient-to-br from-white to-primary/5 border-2 border-primary/10 hover:border-primary/30 shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden"
+                  ref={(el) => (cardRefs.current[index] = el)}
+                  className={`group relative p-8 rounded-2xl bg-gradient-to-br from-white to-primary/5 border-2 border-primary/10 hover:border-primary/30 shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden ${
+                    visibleCards.has(index) ? 'animate-swipe-from-left-slow' : 'opacity-0'
+                  }`}
                 >
                   {/* Decorative gradient overlay on hover */}
                   <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-accent/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
@@ -77,10 +113,14 @@ const CosaOttieni = () => {
           <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
             {features.slice(3).map((feature, index) => {
               const FeatureIcon = feature.icon;
+              const cardIndex = 3 + index;
               return (
                 <div
                   key={feature.title}
-                  className="group relative p-8 rounded-2xl bg-gradient-to-br from-white to-primary/5 border-2 border-primary/10 hover:border-primary/30 shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden"
+                  ref={(el) => (cardRefs.current[cardIndex] = el)}
+                  className={`group relative p-8 rounded-2xl bg-gradient-to-br from-white to-primary/5 border-2 border-primary/10 hover:border-primary/30 shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden ${
+                    visibleCards.has(cardIndex) ? 'animate-swipe-from-left-slow' : 'opacity-0'
+                  }`}
                 >
                   {/* Decorative gradient overlay on hover */}
                   <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-accent/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />

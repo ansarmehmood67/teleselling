@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { Mail, Phone, MapPin } from "lucide-react";
-import logo from "@/assets/sodlogo.png";
+import logo from "@/assets/sales.png";
 import { useTranslation } from "@/hooks/useTranslation";
 
 const Footer = () => {
@@ -12,13 +12,12 @@ const Footer = () => {
       <div className="container mx-auto px-4">
         <div className="grid md:grid-cols-5 gap-8 mb-8">
           <div className="md:col-span-2">
-            <div className="flex items-center gap-2 mb-4">
+            <div className="flex items-center mb-4">
               <img 
                 src={logo} 
                 alt="Sales On Demand Logo" 
-                className="w-10 h-10 rounded-xl object-contain"
+                className="h-16 object-contain"
               />
-              <span className="text-xl font-bold">Sales On Demand</span>
             </div>
             <p className="text-muted-foreground leading-relaxed max-w-md">
               Servizi di telemarketing professionale per generare più appuntamenti qualificati e aumentare le vendite. Team dedicato, script ottimizzati e integrazione CRM.

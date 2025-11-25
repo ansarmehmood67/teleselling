@@ -87,9 +87,29 @@ export default {
         "slide-in-left": {
           from: {
             opacity: "0",
-            transform: "translateX(-30px)",
+            transform: "translateX(-100px)",
           },
           to: {
+            opacity: "1",
+            transform: "translateX(0)",
+          },
+        },
+        "swipe-from-left": {
+          "0%": {
+            opacity: "0",
+            transform: "translateX(-100px)",
+          },
+          "100%": {
+            opacity: "1",
+            transform: "translateX(0)",
+          },
+        },
+        "swipe-from-left-slow": {
+          "0%": {
+            opacity: "0",
+            transform: "translateX(-100px)",
+          },
+          "100%": {
             opacity: "1",
             transform: "translateX(0)",
           },
@@ -107,7 +127,9 @@ export default {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
         "fade-in": "fade-in 0.6s ease-out",
-        "slide-in-left": "slide-in-left 0.6s ease-out",
+        "slide-in-left": "slide-in-left 0.8s ease-out",
+        "swipe-from-left": "swipe-from-left 0.8s ease-out forwards",
+        "swipe-from-left-slow": "swipe-from-left-slow 1.4s ease-out forwards",
         "floating": "floating 3s ease-in-out infinite",
       },
     },
